@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides 16:9 — Scrum na Biblioteca (Atividades 06 a 12)</title>
+  <link rel="stylesheet" href="../assets/css/slides.css">
+</head>
+<body>
+
+<main class="deck-stage" id="deck-stage">
+
+  <!-- ==================== SLIDE 01 · CAPA ==================== -->
+  <section class="slide cover active" id="s1" data-title="Capa · Scrum na Biblioteca (06 a 12)">
+    <div class="s-top">
+      <span class="s-kicker">★ Apresentação em Sala · Atividades 06 a 12</span>
+      <div class="s-meta"><span>Engenharia de Software · Scrum</span></div>
+    </div>
+
+    <div class="s-body">
+      <h1>Scrum na Biblioteca:<br>Evolução do App da Sala 1</h1>
+      <p class="s-lead">
+        Da Sprint de Reagendamento ao Product Backlog, User Stories, Critérios de Aceitação e Definição de Pronto (DoD) — com demonstrações ao vivo em antes e depois.
+      </p>
+
+      <div class="g2" style="margin-top:.5rem">
+        <div class="card">
+          <span class="lbl">Integrantes do trio</span>
+          <h3>Daniel Alves · Kaio Costa · Francisco Breno</h3>
+          <p>Rodízio de papéis entre Product Owner, Scrum Master e Developers.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--accent)">
+          <span class="lbl">Recorte da apresentação em sala</span>
+          <h3>Foco exclusivo: Questões 06 a 12</h3>
+          <p>Base 01–05 (consulta, reserva e cancelamento) separada apenas como contexto prévio.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Atalhos: ← → navegar · C código · G grade · F tela cheia</span>
+      <span>Slide 01 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 02 · ETAPA 1 ==================== -->
+  <section class="slide" id="s2" data-title="Problema, Usuários e Meta do Produto">
+    <div class="s-top">
+      <span class="s-kicker">Problema e Objetivo · Ciclo 06 a 12</span>
+      <div class="s-meta"><span>Biblioteca · Sala 1</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>O problema da biblioteca e a Meta do Produto</h2>
+
+      <div class="g3" style="margin-bottom:.75rem">
+        <div class="card">
+          <span class="lbl">Usuários do aplicativo</span>
+          <h3>Estudantes + Biblioteca</h3>
+          <p><b>Ana</b> (reagendar sem conflito), <b>Júlia</b> (achar horário livre) e <b>Bruno</b> (lembrar da sala após troca).</p>
+        </div>
+        <div class="card accent">
+          <span class="lbl">Dificuldade da biblioteca e dores (06–12)</span>
+          <h3>Por que evoluir?</h3>
+          <ul>
+            <li><b>Biblioteca:</b> conflitos na Sala 1 e salas reservadas ociosas por esquecimento.</li>
+            <li><b>Estudantes:</b> trocar horário sem perder a vaga e sair da confirmação genérica.</li>
+            <li><b>Consulta:</b> listas lotadas e falta de lembrete após reagendar.</li>
+          </ul>
+        </div>
+        <div class="card muted">
+          <span class="lbl">Base anterior (01–05)</span>
+          <h3>Já entregue antes da 06</h3>
+          <p>Consulta clara (01), reserva sem conflito (02) e cancelamento sincronizado (03–05).</p>
+        </div>
+      </div>
+
+      <div class="card accent">
+        <span class="lbl">Meta do Produto · Atividades 06 a 12</span>
+        <p class="quote" style="margin:0">
+          “Tornar a consulta e o acompanhamento de reservas mais claros para que o estudante encontre vagas e não perca sua sala.”
+        </p>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span><a class="s-link" href="../index.html#atv1" target="_blank">Abrir 1ª versão (v1 · Consulta)</a> &nbsp;·&nbsp; Problema, usuários e Meta do Produto</span>
+      <span>Slide 02 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 03 · MAPA DAS VERSÕES ==================== -->
+  <section class="slide" id="s3" data-title="Mapa da Evolução (06–12 em destaque)">
+    <div class="s-top">
+      <span class="s-kicker">Evolução das Versões</span>
+      <div class="s-meta"><span>Destaque: Atividades 06 a 12</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Quatro versões em destaque na apresentação (06 a 12)</h2>
+
+      <div class="card muted" style="margin-bottom:.7rem;padding:.55rem .9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <span><span class="tag wait">Base 01–05</span> &nbsp;<b>v1</b> Consulta (01) → <b>v2</b> Reserva (02) → <b>v3</b> Cancelamento (03–05)</span>
+        <span>Contexto prévio</span>
+      </div>
+
+      <div class="g4" style="margin-bottom:.75rem">
+        <div class="card accent">
+          <span class="tag focus">v4 · Ativ. 06–10</span>
+          <h3 style="margin-top:.35rem">Reagendamento</h3>
+          <p>Trocar <code>10h → 11h</code> liberando 10h; preservar 10h se <code>14h</code> ocupado.</p>
+        </div>
+        <div class="card accent">
+          <span class="tag focus">v5 · Ativ. 11</span>
+          <h3 style="margin-top:.35rem">Confirmação (PB-01)</h3>
+          <p>Exibir <code>Sala 1 · 10/11 · 11:00</code> frente à mensagem genérica.</p>
+        </div>
+        <div class="card accent">
+          <span class="tag focus">v6 · Ativ. 11–12</span>
+          <h3 style="margin-top:.35rem">Filtro (PB-F)</h3>
+          <p>Mostrar todos, só livres (<code>10/11</code>) e sem vagas (<code>12/11</code>).</p>
+        </div>
+        <div class="card accent">
+          <span class="tag focus">v7 · Ativ. 11–12</span>
+          <h3 style="margin-top:.35rem">Lembrete (PB-L)</h3>
+          <p>Envio, troca, cancelamento e limites de <b>30</b> e <b>29 min</b>.</p>
+        </div>
+      </div>
+
+      <div class="cadence" style="margin-bottom:0">
+        <span><b>1.</b> Necessidade</span>
+        <span><b>2.</b> Decisão</span>
+        <span><b>3.</b> Antes e depois</span>
+        <span><b>4.</b> Teste ao vivo</span>
+        <span><b>5.</b> Próximo passo</span>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Versões reunindo atividades · Cadência padrão de comparação</span>
+      <span>Slide 03 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 04 · v4 REAGENDAMENTO ==================== -->
+  <section class="slide" id="s4" data-title="v4 · Reagendamento de Reserva (Ativ. 06–10)">
+    <div class="s-top">
+      <span class="s-kicker">v4 · Reagendamento · Atividades 06 a 10</span>
+      <div class="s-meta"><span>Sala 1 · 10h Ana · 11h Livre · 14h Bruno</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Reagendar para horário livre e proteger contra destino ocupado</h2>
+
+      <div class="g-demo">
+        <div style="display:flex;flex-direction:column;gap:.55rem">
+          <div class="card">
+            <span class="lbl">1. Necessidade &amp; 2. Decisão</span>
+            <p><b>Necessidade:</b> Ana troca <code>10h → 11h</code> sem perder <code>10h</code> se tentar <code>14h</code> (Bruno).</p>
+            <p><b>Decisão:</b> priorizado no Planejamento (<code>3p</code>). Na Daily, falha subiu para <code>5p</code> e adiamos B.</p>
+          </div>
+          <div class="g2">
+            <div class="card before">
+              <span class="lbl" style="color:var(--red)">3. Antes (Quarta)</span>
+              <p><code>10h → 11h</code> deixava <b>10h ocupada</b> na consulta.</p>
+            </div>
+            <div class="card after">
+              <span class="lbl" style="color:var(--green)">3. Depois (Corrigido)</span>
+              <p>Libera <code>10h</code> na troca e preserva <code>10h</code> ao tentar <code>14h</code>.</p>
+            </div>
+          </div>
+          <div class="card muted" style="padding:.58rem .9rem">
+            <span class="lbl">5. Próximo passo</span>
+            <p><b>Benefício:</b> troca segura. <b>Pendência (Review):</b> aviso <code>"Reserva alterada"</code> era genérico e faltava lembrete.</p>
+          </div>
+        </div>
+
+        <div class="demo-pane" data-pane="s4">
+          <div class="pane-tabs">
+            <button class="on" data-view="demo">▶ Demo ao vivo</button>
+            <button data-view="code">&lt;/&gt; Código (C)</button>
+          </div>
+          <div class="mini-phone">
+            <div class="mp-bar"><span>Demo v4 · Sala 1</span><span id="s4-ana">Ana: 10:00</span></div>
+            <div class="mp-switch" id="s4-sw">
+              <button class="on" data-v="bug">Antes (Quarta)</button>
+              <button data-v="ok">Depois (Corrigido)</button>
+            </div>
+            <div class="mp-row"><span>10:00</span><span class="tag no" id="s4-10">Ocupado (Ana)</span></div>
+            <div class="mp-row"><span>11:00</span><span class="tag ok" id="s4-11">Livre</span></div>
+            <div class="mp-row"><span>14:00</span><span class="tag no" id="s4-14">Ocupado (Bruno)</span></div>
+            <div class="mp-btns">
+              <button class="mp-btn" id="s4-go11">Trocar 10h → 11h</button>
+              <button class="mp-btn danger" id="s4-go14">Tentar 10h → 14h</button>
+              <button class="mp-btn alt" id="s4-reset">↺</button>
+            </div>
+            <div class="mp-out" id="s4-out">4. Teste ao vivo: compare Antes e Depois</div>
+          </div>
+          <div class="code-box" aria-label="Trecho de código Python do Reagendamento">
+            <div class="code-head">
+              <span>python/sala1.py</span>
+              <span>Python · Correção da Daily (Ativ. 09)</span>
+            </div>
+            <pre class="code-pre"><span class="cl"><span class="kw">def</span> <span class="fn">reagendar</span>(atual, destino, slots):</span><span class="cl hl-ok">    <span class="kw">if</span> slots.<span class="fn">get</span>(destino) != <span class="str">"Livre"</span>:</span><span class="cl">        <span class="kw">return</span> {<span class="str">"ok"</span>: <span class="kw">False</span>, <span class="str">"horario"</span>: atual}</span><span class="cl">    antigo = atual</span><span class="cl hl-ok">+   slots[antigo] = <span class="str">"Livre"</span>  <span class="cm"># libera 10h</span></span><span class="cl">    slots[destino] = <span class="str">"Ocupado (Ana)"</span></span><span class="cl">    <span class="kw">return</span> {<span class="str">"ok"</span>: <span class="kw">True</span>, <span class="str">"horario"</span>: destino}</span></pre>
+            <div class="code-foot">A linha destacada sincronizou a consulta de horários e resolveu o bloqueio encontrado na Daily.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span><a class="s-link" href="atividades-06-a-12.html#eventos" target="_blank">Abrir Atividades 06–10</a></span>
+      <span>Slide 04 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 05 · v5 CONFIRMAÇÃO DETALHADA ==================== -->
+  <section class="slide" id="s5" data-title="v5 · Confirmação Detalhada · PB-01 (Ativ. 11)">
+    <div class="s-top">
+      <span class="s-kicker">v5 · Confirmação Detalhada · PB-01 (Atividade 11)</span>
+      <div class="s-meta"><span>Duas datas: 10/11 e 12/11 às 10:00</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Exibir sala, data e novo horário na confirmação</h2>
+
+      <div class="g-demo">
+        <div style="display:flex;flex-direction:column;gap:.55rem">
+          <div class="card">
+            <span class="lbl">1. Necessidade &amp; 2. Decisão</span>
+            <p><b>Necessidade (R1):</b> Ana tinha reservas às 10h em <code>10/11</code> e <code>12/11</code> e não via qual mudou.</p>
+            <p><b>Decisão:</b> <code>PB-01</code> em <b>1º no backlog</b> (<code>1p</code>); refinado no Passo 5 para incluir a <b>data</b>.</p>
+          </div>
+          <div class="g2">
+            <div class="card before">
+              <span class="lbl" style="color:var(--red)">3. Antes (genérica)</span>
+              <p>Apenas <code>"Reserva alterada"</code> — obrigava abrir outra tela.</p>
+            </div>
+            <div class="card after">
+              <span class="lbl" style="color:var(--green)">3. Depois (PB-01)</span>
+              <p>Exibe <code>Sala 1 · 10/11 · 11:00</code> e mantém <code>10/11 · 10:00</code> em <code>14h</code>.</p>
+            </div>
+          </div>
+          <div class="card muted" style="padding:.58rem .9rem">
+            <span class="lbl">5. Próximo passo</span>
+            <p><b>Benefício:</b> clareza imediata pós-troca. <b>Pendência:</b> busca em dias cheios seguia lenta (<code>PB-F</code>).</p>
+          </div>
+        </div>
+
+        <div class="demo-pane" data-pane="s5">
+          <div class="pane-tabs">
+            <button class="on" data-view="demo">▶ Demo ao vivo</button>
+            <button data-view="code">&lt;/&gt; Código (C)</button>
+          </div>
+          <div class="mini-phone">
+            <div class="mp-bar"><span>Demo v5 · Ana</span><span>10/11 e 12/11</span></div>
+            <div class="mp-switch" id="s5-sw">
+              <button class="on" data-v="gen">Antes (genérica)</button>
+              <button data-v="det">Depois (PB-01)</button>
+            </div>
+            <div class="mp-row" style="border-color:var(--accent);background:#fff8f4"><b>Sala 1 · 10/11 · 10:00</b><span class="tag ok">alvo</span></div>
+            <div class="mp-row"><span>Sala 1 · 12/11 · 10:00</span><span class="tag wait">outra</span></div>
+            <div class="mp-btns">
+              <button class="mp-btn" id="s5-go11">Trocar 10/11 → 11h</button>
+              <button class="mp-btn danger" id="s5-go14">Tentar 14h</button>
+            </div>
+            <div class="mp-out" id="s5-out">4. Compare mensagem genérica vs. PB-01</div>
+          </div>
+          <div class="code-box" aria-label="Trecho de código Python de PB-01">
+            <div class="code-head">
+              <span>python/sala1.py</span>
+              <span>Python · PB-01 (duas datas)</span>
+            </div>
+            <pre class="code-pre"><span class="cl"><span class="kw">def</span> <span class="fn">confirmar_reagendamento</span>(sala, data, atual, destino, slots):</span><span class="cl">    <span class="kw">if</span> slots.<span class="fn">get</span>(destino) != <span class="str">"Livre"</span>:</span><span class="cl">        <span class="kw">return</span> {<span class="str">"ok"</span>: <span class="kw">False</span>, <span class="str">"msg"</span>: <span class="str">f"Mantida: {data} · {atual}"</span>}</span><span class="cl hl-del">-   <span class="kw">return</span> {<span class="str">"ok"</span>: <span class="kw">True</span>, <span class="str">"msg"</span>: <span class="str">"Reserva alterada"</span>}</span><span class="cl hl-ok">+   <span class="kw">return</span> {<span class="str">"ok"</span>: <span class="kw">True</span>, <span class="str">"msg"</span>: <span class="str">f"{sala} · {data} · {destino}"</span>}</span><span class="cl"><span class="cm"># Teste C1 em python/test_sala1.py:</span></span><span class="cl hl-ok"><span class="kw">assert</span> <span class="str">"10/11"</span> <span class="kw">in</span> msg <span class="kw">and</span> <span class="str">"12/11"</span> <span class="kw">not in</span> msg</span></pre>
+            <div class="code-foot">Sai da mensagem genérica para identificar sala, data exata e novo horário no teste C1.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span><a class="s-link" href="atividades-06-a-12.html#backlog" target="_blank">Abrir Atividade 11</a></span>
+      <span>Slide 05 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 06 · v6 FILTRO DE HORÁRIOS ==================== -->
+  <section class="slide" id="s6" data-title="v6 · Filtro de Horários Livres · PB-F (Ativ. 11–12)">
+    <div class="s-top">
+      <span class="s-kicker">v6 · Filtro de Horários · PB-F (Atividades 11 e 12)</span>
+      <div class="s-meta"><span>10/11 (1 vaga) · 12/11 (sem vagas)</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Mostrar todos, somente livres e tratar data sem vagas</h2>
+
+      <div class="g-demo">
+        <div style="display:flex;flex-direction:column;gap:.55rem">
+          <div class="card">
+            <span class="lbl">1. Necessidade &amp; 2. Decisão</span>
+            <p><b>Necessidade (R3):</b> Júlia perdia tempo percorrendo horários ocupados para achar uma vaga.</p>
+            <p><b>Decisão:</b> <code>PB-F</code> em 2º (<code>1p</code>); conversa sobre <code>R3</code> definiu retorno à lista completa e aviso quando lotado.</p>
+          </div>
+          <div class="g2">
+            <div class="card before">
+              <span class="lbl" style="color:var(--red)">3. Antes</span>
+              <p>Lista fixa misturando ocupados e livres sem filtro.</p>
+            </div>
+            <div class="card after">
+              <span class="lbl" style="color:var(--green)">3. Depois (PB-F)</span>
+              <p><code>10/11</code> isola <code>11:00</code> e volta a todos; <code>12/11</code> avisa que não há vagas.</p>
+            </div>
+          </div>
+          <div class="card muted" style="padding:.58rem .9rem">
+            <span class="lbl">5. Próximo passo (DoD)</span>
+            <p><b>Benefício:</b> busca ágil. <b>Pendência:</b> <code>CT-F01..F03</code> passaram, mas falta registrar a <b>revisão em dupla</b>.</p>
+          </div>
+        </div>
+
+        <div class="demo-pane" data-pane="s6">
+          <div class="pane-tabs">
+            <button class="on" data-view="demo">▶ Demo ao vivo</button>
+            <button data-view="code">&lt;/&gt; Código (C)</button>
+          </div>
+          <div class="mini-phone">
+            <div class="mp-bar"><span>Demo v6 · Sala 1</span><span id="s6-dlbl">10/11</span></div>
+            <div class="mp-switch" id="s6-dsw">
+              <button class="on" data-d="10/11">10/11 (1 vaga)</button>
+              <button data-d="12/11">12/11 (lotado)</button>
+            </div>
+            <div id="s6-list" style="display:grid;gap:.3rem"></div>
+            <div class="mp-btns">
+              <button class="mp-btn" id="s6-toggle">Mostrar só livres</button>
+            </div>
+            <div class="mp-out" id="s6-out">Visualização completa (todos)</div>
+          </div>
+          <div class="code-box" aria-label="Trecho de código Python de PB-F">
+            <div class="code-head">
+              <span>python/sala1.py</span>
+              <span>Python · PB-F (filtro e zero vagas)</span>
+            </div>
+            <pre class="code-pre"><span class="cl"><span class="kw">def</span> <span class="fn">filtrar_horarios</span>(agenda, data, so_livres=<span class="kw">False</span>):</span><span class="cl hl-ok">    itens = [s <span class="kw">for</span> s <span class="kw">in</span> agenda[data]</span><span class="cl hl-ok">             <span class="kw">if not</span> so_livres <span class="kw">or</span> s[<span class="str">"livre"</span>]]</span><span class="cl"></span><span class="cl hl-ok">    <span class="kw">if not</span> itens:  <span class="cm"># ex.: 12/11 (lotado)</span></span><span class="cl">        <span class="kw">return</span> {<span class="str">"itens"</span>: [], <span class="str">"msg"</span>: <span class="str">"Nenhum horário livre"</span>}</span><span class="cl">    <span class="kw">return</span> {<span class="str">"itens"</span>: itens}</span></pre>
+            <div class="code-foot">A mesma list comprehension atende CT-F01 (só 11h), CT-F02 (12/11 sem vagas) e CT-F03 (todos).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span><a class="s-link" href="atividades-06-a-12.html#stories" target="_blank">Abrir Atividade 12</a></span>
+      <span>Slide 06 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 07 · EVENTOS E DECISÕES ==================== -->
+  <section class="slide" id="s7" data-title="Sprint Marcante: Eventos e Decisões (06–10)">
+    <div class="s-top">
+      <span class="s-kicker">Eventos ligados às Decisões · Atividades 06 a 10</span>
+      <div class="s-meta"><span>Ordem 06 → 07 → 09 → 08 → 10</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Sprint marcante: Reagendamento na Sala 1 (5 períodos)</h2>
+      <p class="s-lead" style="margin-bottom:.6rem">
+        <b>Simulação em sala:</b> papéis base (PO Daniel · SM Kaio · Dev Francisco), com trocas temporárias na <b>Daily</b> (Daniel e Francisco Devs; Kaio observador) e na <b>Review</b> (Kaio estudante).
+      </p>
+
+      <div class="g2">
+        <div class="card accent">
+          <span class="lbl">1 · Planejamento (Ativ. 07)</span>
+          <h3>4 de 5 períodos selecionados</h3>
+          <p>Meta: trocar para livre preservando original se ocupado. Selecionados <b>A</b> (3p) + <b>B</b> (1p). <b>Adiado:</b> C Histórico (2p).</p>
+        </div>
+        <div class="card accent">
+          <span class="lbl">2 · Reunião Diária (Ativ. 09)</span>
+          <h3>Falha às 10h mudou o plano</h3>
+          <p><code>10h → 11h</code> deixou 10h ocupada (+2p → 5p). <b>Ação:</b> corrigir consulta, retestar e renegociar com o PO <b>adiando B</b>.</p>
+        </div>
+        <div class="card accent">
+          <span class="lbl">3 · Review (Ativ. 08)</span>
+          <h3>Feedback alterou o Product Backlog</h3>
+          <p>A aprovado nos 2 testes (B e C pendentes). <b>Feedback:</b> aviso genérico e pedido de lembrete → <code>PB-01</code> em 1º e criação de <b><code>PB-L</code></b>.</p>
+        </div>
+        <div class="card accent">
+          <span class="lbl">4 · Retrospectiva (Ativ. 10 → 11 → 12)</span>
+          <h3>Melhoria acompanhada no ciclo seguinte</h3>
+          <p><b>Dificuldade:</b> testar telas isoladas. <b>Ação:</b> conferir telas <b>em dupla antes da 1ª demo</b> → virou <code>R4</code> (11) e entrou na <b>DoD</b> (12).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Planejamento → Daily → Review → Retrospectiva com efeito rastreável</span>
+      <span>Slide 07 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 08 · REFINAMENTO ==================== -->
+  <section class="slide" id="s8" data-title="Refinamento: Que decisão saiu dessa conversa?">
+    <div class="s-top">
+      <span class="s-kicker">Refinamento · Atividades 11 e 12</span>
+      <div class="s-meta"><span>Dúvida → Decisão → Mudança</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>“Que decisão saiu dessa conversa e o que mudou depois dela?”</h2>
+
+      <div class="g2">
+        <div class="card accent">
+          <span class="tag focus">Refinamento 1 · Ativ. 11 (Passo 5)</span>
+          <h3 style="margin-top:.4rem">PB-01 · Reservas em duas datas</h3>
+          <p><b>Dúvida:</b> Ana tem Sala 1 às 10h em <code>10/11</code> e <code>12/11</code>. Só sala e horário bastam?</p>
+          <p><b>Decisão:</b> exibir também a <b>data</b> na confirmação (mantendo 1 período).</p>
+          <ul>
+            <li>Atualizou requisito funcional e Critério 1 (<code>Sala 1 · 10/11 · 11h</code>).</li>
+            <li>Ajustou tarefa no Sprint Backlog e criou teste com duas datas.</li>
+          </ul>
+        </div>
+
+        <div class="card accent">
+          <span class="tag focus">Refinamento 2 · Ativ. 12 (Etapa 3)</span>
+          <h3 style="margin-top:.4rem">PB-L · Troca faltando &lt; 30 minutos</h3>
+          <p><b>Dúvida:</b> o que fazer se Bruno reagendar faltando menos de 30 min?</p>
+          <p><b>Decisão:</b> manter em <code>PB-L</code> com envio <b>imediato</b> (<code>&lt; 30</code>) e normal (<code>= 30</code>).</p>
+          <ul>
+            <li>Atualizou <code>CA-L02</code> e incluiu tarefas no Sprint Backlog.</li>
+            <li>Criou os cenários de limite <code>CT-L04</code> (30 min) e <code>CT-L05</code> (29 min).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Refinamento conectado a requisitos, critérios, Sprint Backlog e testes</span>
+      <span>Slide 08 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 09 · PB-L HISTÓRIA E INVEST ==================== -->
+  <section class="slide" id="s9" data-title="PB-L: Necessidade, História, Critérios e INVEST">
+    <div class="s-top">
+      <span class="s-kicker">Funcionalidade de Ponta a Ponta · PB-L (1/3)</span>
+      <div class="s-meta"><span>Atividades 11 e 12 · Lembrete</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Lembrete (<code>PB-L</code>): necessidade, história, critérios e INVEST</h2>
+
+      <div class="g2" style="margin-bottom:.6rem">
+        <div class="card accent">
+          <span class="lbl">Necessidade (R2) e User Story</span>
+          <p class="quote" style="margin:.2rem 0 .38rem">
+            “Como estudante com reserva ativa, quero receber um lembrete antes do horário vigente, para não perder a sala após reagendar.”
+          </p>
+          <p style="color:var(--ink-soft)"><b>Fora do escopo:</b> e-mail, preferências individuais e trocas após envio já feito.</p>
+        </div>
+
+        <div class="card">
+          <span class="lbl">Critérios de Aceitação</span>
+          <ul>
+            <li><b>CA-L01:</b> sem troca → 1 envio 30 min antes (sala, data, horário).</li>
+            <li><b>CA-L02:</b> troca → cancela antigo e envia <b>1 vez</b> (30 min se <code>≥ 30</code>; <b>imediato</b> se <code>&lt; 30</code>).</li>
+            <li><b>CA-L03:</b> cancelada antes do disparo → nenhum envio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="padding:.68rem .95rem">
+        <span class="lbl">Ajuste feito com INVEST</span>
+        <p>Mantivemos a regra <code>&lt; 30 min</code> na <b>mesma história <code>PB-L</code></b> (sem fatiar), fixando <b>30</b> e <b>29 min</b> para testabilidade. <i>(Em <code>PB-F</code>, INVEST trocou texto genérico por perfil e caso sem vagas.)</i></p>
+        <div class="invest">
+          <div><b>I · Indep.</b>Só usa reserva vigente.</div>
+          <div><b>N · Negoc.</b>Texto/UI flexíveis.</div>
+          <div><b>V · Valiosa</b>Evita esquecer sala.</div>
+          <div><b>E · Estim.</b>2 períodos claros.</div>
+          <div><b>S · Pequena</b>Cabe em 1 Sprint.</div>
+          <div><b>T · Testável</b>5 cenários objetivos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Necessidade → User Story → Critérios → Revisão INVEST</span>
+      <span>Slide 09 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10 · PB-L CENÁRIOS E DEMO v7 ==================== -->
+  <section class="slide" id="s10" data-title="PB-L: Cenários, Tarefas e Demo v7">
+    <div class="s-top">
+      <span class="s-kicker">Funcionalidade de Ponta a Ponta · PB-L (2/3)</span>
+      <div class="s-meta"><span>v7 · Envio, troca, cancelamento, 30 e 29 min</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Cenários Dado–Quando–Então, tarefas e teste ao vivo (v7)</h2>
+
+      <div class="g-demo">
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div class="card" style="padding:.48rem .7rem">
+            <span class="lbl" style="margin-bottom:.25rem">Dado · Quando · Então (Bruno · Sala 1 · 10/11)</span>
+            <table class="tbl">
+              <tr><th>Caso</th><th>Dado</th><th>Quando</th><th>Então</th><th>Etapa 4</th></tr>
+              <tr><td><b>CT-L01</b></td><td>10h ativa</td><td>09:30 (sem troca)</td><td>1 aviso às 09:30 (10h)</td><td><span class="tag ok">Passou</span></td></tr>
+              <tr><td><b>CT-L02</b></td><td>10h ativa</td><td>08:50 troca → 11h</td><td>nada 09:30; 10:30 (11h)</td><td><span class="tag no">Falhou</span></td></tr>
+              <tr><td><b>CT-L03</b></td><td>10h ativa</td><td>08:50 cancela 10h</td><td>nenhum envio</td><td><span class="tag wait">Não exec.</span></td></tr>
+              <tr><td><b>CT-L04</b></td><td>12h ativa</td><td>10:30 troca → 11h (=30m)</td><td>10:30; nada 11:30</td><td><span class="tag wait">Não exec.</span></td></tr>
+              <tr><td><b>CT-L05</b></td><td>12h ativa</td><td>10:31 troca → 11h (29m)</td><td>imediato 10:31; nada 11:30</td><td><span class="tag wait">Não exec.</span></td></tr>
+            </table>
+          </div>
+          <div class="card accent" style="padding:.55rem .85rem">
+            <span class="lbl">Tarefas &amp; Decisão da DoD</span>
+            <p><b>Tarefas:</b> cancelar antigo · regra <code>=30m</code>/<code>&lt;30m</code> · rodar <code>CT-L01..L05</code> + <b>regressão em <code>PB-01</code></b>.</p>
+            <p><span class="tag no">NÃO PRONTO</span> na Etapa 4: <code>CT-L02</code> falhou e 3 casos não foram executados.</p>
+          </div>
+        </div>
+
+        <div class="demo-pane" data-pane="s10">
+          <div class="pane-tabs">
+            <button class="on" data-view="demo">▶ Demo ao vivo</button>
+            <button data-view="code">&lt;/&gt; Código (C)</button>
+          </div>
+          <div class="mini-phone">
+            <div class="mp-bar"><span>Demo v7 · Lembrete</span><span>Bruno · 10/11</span></div>
+            <div class="mp-switch" id="s10-sw">
+              <button class="on" data-v="bug">Etapa 4 (falha)</button>
+              <button data-v="ok">Corrigido</button>
+            </div>
+            <div class="mp-btns" style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem">
+              <button class="mp-btn" id="s10-base">09:30 · Envio</button>
+              <button class="mp-btn danger" id="s10-reag">08:50 · Troca</button>
+              <button class="mp-btn alt" id="s10-cancel">08:50 · Cancel.</button>
+              <button class="mp-btn" id="s10-lim30">10:30 · 30 min</button>
+              <button class="mp-btn" id="s10-lim29" style="grid-column:1 / -1">10:31 · Limite 29 min (imediato)</button>
+            </div>
+            <div class="mp-out" id="s10-out">Simule os 5 cenários (Antes e Depois)</div>
+          </div>
+          <div class="code-box" aria-label="Trecho de código Python de PB-L">
+            <div class="code-head">
+              <span>python/sala1.py</span>
+              <span>Python · PB-L (CT-L02 e 30/29 min)</span>
+            </div>
+            <pre class="code-pre"><span class="cl"><span class="kw">def</span> <span class="fn">gerar_lembrete</span>(evento, minutos_antes=30):</span><span class="cl">    <span class="kw">if</span> evento == <span class="str">"cancelada"</span>: <span class="kw">return</span> []  <span class="cm"># CT-L03</span></span><span class="cl hl-del">-   <span class="cm"># Bug Etapa 4: retornava ["09:30 ...", "10:30 ..."]</span></span><span class="cl hl-ok">+   <span class="kw">if</span> minutos_antes &lt; 30:  <span class="cm"># CT-L05 (29 min)</span></span><span class="cl hl-ok">+       <span class="kw">return</span> [<span class="str">"10:31 (imediato) — Sala 1 · 11:00"</span>]</span><span class="cl">    <span class="kw">return</span> [<span class="str">"10:30 — Sala 1 · 10/11 · 11:00"</span>]</span><span class="cl"><span class="cm"># Teste CT-L02 em python/test_sala1.py:</span></span><span class="cl"><span class="kw">assert not</span> <span class="fn">any</span>(<span class="str">"09:30"</span> <span class="kw">in</span> e <span class="kw">for</span> e <span class="kw">in</span> envios)</span></pre>
+            <div class="code-foot">O teste em unittest reprova qualquer envio às 09:30 após troca e valida os limites exatos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span><a class="s-link" href="atividades-06-a-12.html#stories" target="_blank">Abrir Atividade 12</a></span>
+      <span>Slide 10 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11 · OS TRÊS ARTEFATOS ==================== -->
+  <section class="slide" id="s11" data-title="Os Três Artefatos do Scrum no Ciclo 06–12">
+    <div class="s-top">
+      <span class="s-kicker">Funcionalidade e Artefatos · Ciclo 06–12 (3/3)</span>
+      <div class="s-meta"><span>Product Backlog · Sprint Backlog · Incremento</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Como construímos e usamos os três artefatos</h2>
+
+      <div class="g3">
+        <div class="card accent">
+          <span class="lbl">1 · Product Backlog</span>
+          <h3>Meta do Produto</h3>
+          <ul>
+            <li><b>Origem:</b> Review (08) + relatos <code>R1</code>–<code>R5</code> (11), filtrando <code>R4</code> e <code>R5</code>.</li>
+            <li><b>Ordem atual:</b> <code>PB-01</code> → <code>PB-F</code> → <code>PB-L</code> → <code>PB-02</code>.</li>
+            <li><b>Revisão de prioridade:</b> na 08 era <code>PB-01 → PB-L → PB-02</code>; na 11, <code>PB-F</code> (1p) passou à frente de <code>PB-L</code> pela dúvida <code>&lt; 30 min</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card accent">
+          <span class="lbl">2 · Sprint Backlog</span>
+          <h3>Meta da Sprint</h3>
+          <ul>
+            <li><b>Itens selecionados:</b> <code>A + B</code> (4/5p · Ativ. 07) e <code>PB-01 + PB-F</code> (2/3p · Ativ. 11).</li>
+            <li><b>Tarefas:</b> telas, regras, limites e regressão.</li>
+            <li><b>Adaptações:</b> adiamento de B na Daily (09) e data em <code>PB-01</code> (11 · Passo 5).</li>
+          </ul>
+        </div>
+
+        <div class="card accent">
+          <span class="lbl">3 · Incremento</span>
+          <h3>Definição de Pronto (DoD)</h3>
+          <ul>
+            <li><b>Verificados:</b> Reagendamento básico (v4) e Confirmação detalhada (<code>PB-01</code>, v5).</li>
+            <li><b>Barrados pela DoD:</b> <code>PB-F</code> (sem revisão em dupla) e <code>PB-L</code> (<code>CT-L02</code> e testes pendentes).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Artefatos e compromissos do Scrum aplicados nas Atividades 06 a 12</span>
+      <span>Slide 11 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12 · CONTRIBUIÇÃO DO TRIO ==================== -->
+  <section class="slide" id="s12" data-title="Contribuição de Cada Integrante e Rodízio (06–12)">
+    <div class="s-top">
+      <span class="s-kicker">Contribuição do Trio · Atividades 06 a 12</span>
+      <div class="s-meta"><span>PO · Scrum Master · Developers</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Ação própria, efeito produzido e registro de apoio</h2>
+
+      <div class="g3" style="margin-bottom:.65rem">
+        <div class="card accent">
+          <span class="lbl">Daniel Alves · PO (Dev na 09)</span>
+          <h3>Prioridades e escopo</h3>
+          <p><b>Ação:</b> ordenou o backlog, negociou adiamento de B (09) e fechou regras de data e 30 min.</p>
+          <p><b>Efeito:</b> protegeu capacidade (5p/3p) e removeu ambiguidades.</p>
+          <p style="color:var(--ink-soft)"><b>Registro:</b> Ativ. 07, 08, 11 e 12.</p>
+        </div>
+
+        <div class="card accent">
+          <span class="lbl">Kaio Costa · SM (Obs. 09 · Est. 08)</span>
+          <h3>Facilitação, impedimentos e melhorias</h3>
+          <p><b>Ação:</b> validou 4/5p, acompanhou o bloqueio da Daily (09), encenou estudante (08) e conduziu a Retro (10).</p>
+          <p><b>Efeito:</b> destravou ação clara na falha, gerou <code>PB-L</code> e levou a revisão em dupla à DoD.</p>
+          <p style="color:var(--ink-soft)"><b>Registro:</b> Ativ. 06 a 10 (e impedimento na 04).</p>
+        </div>
+
+        <div class="card accent">
+          <span class="lbl">Francisco Breno · Developers</span>
+          <h3>Solução, testes e reação</h3>
+          <p><b>Ação:</b> corrigiu telas do reagendamento (09), detalhou tarefas e criou os 8 cenários (12).</p>
+          <p><b>Efeito:</b> eliminou falha entre telas e barrou <code>CT-L02</code> pela DoD.</p>
+          <p style="color:var(--ink-soft)"><b>Registro:</b> Ativ. 09, 11 e 12.</p>
+        </div>
+      </div>
+
+      <div class="card muted" style="padding:.52rem .9rem">
+        <b>Rodízio em 06–12:</b> base PO Daniel · SM Kaio · Dev Francisco · <b>Daily (09):</b> Daniel e Francisco Devs, Kaio observador · <b>Review (08):</b> Kaio estudante.
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Contribuição individual rastreável · Rodízio documentado</span>
+      <span>Slide 12 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13 · SITUAÇÃO FINAL ==================== -->
+  <section class="slide" id="s13" data-title="Situação Final e Próxima Evolução">
+    <div class="s-top">
+      <span class="s-kicker">Situação Final · Atividades 06 a 12</span>
+      <div class="s-meta"><span>Estado atual e próximo ciclo</span></div>
+    </div>
+
+    <div class="s-body">
+      <h2>Onde o produto chegou e o próximo passo recomendado</h2>
+
+      <div class="g2" style="margin-bottom:.68rem">
+        <div class="card after">
+          <span class="lbl" style="color:var(--green)">Capacidades verificadas (06–12)</span>
+          <ul>
+            <li><b>Reagendamento básico (v4):</b> troca <code>10h → 11h</code> sincronizada e proteção em <code>14h</code> ocupado.</li>
+            <li><b>Confirmação detalhada · <code>PB-01</code> (v5):</b> exibe <code>Sala 1 · 10/11 · 11:00</code> (duas datas).</li>
+            <li style="color:var(--ink-soft)">Base 01–05 ativa: consulta, reserva e cancelamento.</li>
+          </ul>
+        </div>
+
+        <div class="card before">
+          <span class="lbl" style="color:var(--red)">Pendências transparentes</span>
+          <ul>
+            <li><b><code>PB-F</code> (Filtro):</b> falta registrar revisão em dupla (DoD).</li>
+            <li><b><code>PB-L</code> (Lembrete):</b> corrigir <code>CT-L02</code>, rodar <code>CT-L01..L05</code> e regressão em <code>PB-01</code>.</li>
+            <li><b><code>PB-02</code></b> (Histórico) e <b><code>R5</code></b> (esclarecer pedido da coordenação).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card accent">
+        <span class="lbl">Proposta de próxima evolução</span>
+        <p><b>Evolução:</b> após concluir a DoD de <code>PB-F</code> e <code>PB-L</code>, entregar <b>sugestão automática do próximo horário livre</b> ao tentar horário ocupado.</p>
+        <p><b>Benefício:</b> evita desistências em conflitos. &nbsp;|&nbsp; <b>A esclarecer:</b> só Sala 1 ou outras salas? Troca em 1 toque? Dor real de <code>R5</code> e fuso/rede de <code>PB-L</code>.</p>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Estado atual verificado, pendências abertas e evolução fundamentada</span>
+      <span>Slide 13 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 14 · ENCERRAMENTO ==================== -->
+  <section class="slide cover" id="s14" data-title="Encerramento · Protótipos e Perguntas">
+    <div class="s-top">
+      <span class="s-kicker">Encerramento · Perguntas</span>
+      <div class="s-meta"><span>Daniel Alves · Kaio Costa · Francisco Breno</span></div>
+    </div>
+
+    <div class="s-body">
+      <h1>Obrigado! Perguntas?</h1>
+      <p class="s-lead">
+        Todos os protótipos interativos e testes clicáveis das <b>Atividades 06 a 12</b> (e a base 01–05) estão acessíveis em um clique.
+      </p>
+
+      <div class="g2" style="margin-top:.55rem">
+        <div class="card" style="border-left:4px solid var(--accent)">
+          <span class="lbl">★ Foco da Apresentação</span>
+          <h3>Atividades 06 a 12</h3>
+          <p style="margin-bottom:.65rem">15 testes clicáveis: Reagendamento, Confirmação PB-01, Filtro PB-F e Lembrete PB-L.</p>
+          <a class="s-link" href="atividades-06-a-12.html">Abrir Atividades 06–12 →</a>
+        </div>
+        <div class="card">
+          <span class="lbl">Contexto Prévio</span>
+          <h3>Base · Atividades 01 a 05</h3>
+          <p style="margin-bottom:.65rem">Consulta, reserva, priorização, impedimento e cancelamento (14 testes).</p>
+          <a class="s-link" href="../index.html">Abrir Base 01–05 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Engenharia de Software · Trabalho Final de Scrum · Sala 1 da Biblioteca</span>
+      <span>Slide 14 / 14</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- Barra inferior de controle -->
+<footer class="deck-bar">
+  <div class="deck-progress" id="deck-progress"></div>
+
+  <div class="bar-group">
+    <a class="ctrl" href="atividades-06-a-12.html">★ Ativ. 06–12</a>
+    <a class="ctrl" href="../index.html">Base 01–05</a>
+  </div>
+
+  <div class="bar-group">
+    <button class="ctrl" id="btn-prev" title="Slide anterior (←)">← Anterior</button>
+    <span class="counter" id="slide-counter">01 / 14</span>
+    <button class="ctrl" id="btn-next" title="Próximo slide (→ ou Espaço)">Próximo →</button>
+  </div>
+
+  <div class="bar-group">
+    <button class="ctrl" id="btn-code" title="Alternar código no slide atual (C)" disabled>&lt;/&gt; Código (C)</button>
+    <button class="ctrl" id="btn-grid" title="Visão geral dos slides (G)">Grade (G)</button>
+    <button class="ctrl" id="btn-full" title="Tela cheia (F)">Tela cheia (F)</button>
+    <button class="ctrl" id="btn-print" title="Imprimir ou Salvar em PDF">PDF</button>
+  </div>
+</footer>
+
+<!-- Modal de visão geral (tecla G) -->
+<div class="overview" id="overview" role="dialog" aria-label="Visão geral dos slides">
+  <div class="ov-head">
+    <h3>Visão Geral — Apresentação Atividades 06 a 12 (14 slides)</h3>
+    <button class="ctrl" id="ov-close">Fechar (Esc)</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+</body>
+</html>
