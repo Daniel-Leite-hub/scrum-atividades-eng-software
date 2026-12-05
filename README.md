@@ -1,10 +1,14 @@
 ﻿# Scrum na Biblioteca — Atividades Práticas (01 a 12) e Slides (06 a 12)
 
-## 🌐 [ACESSE O SITE PUBLICADO](https://daniel-leite-hub.github.io/scrum-atividades-eng-software/)
+## 🌐 Links de entrega publicados
 
-**Explore as atividades interativas, os protótipos Scrum e os slides 16:9 diretamente no navegador.**
+| Entrega | Escopo | Link direto |
+| :--- | :--- | :--- |
+| **Parte 1 — Questões 01 a 05** | Consulta, reserva, priorização, impedimento e cancelamento (14 testes) | https://daniel-leite-hub.github.io/scrum-atividades-eng-software/ |
+| **Parte 2 — Questões 06 a 12** *(★ Apresentação em sala)* | Eventos do Scrum, Product Backlog (`PB-01`), User Stories e DoD (`PB-F` e `PB-L` · 15 testes) | https://daniel-leite-hub.github.io/scrum-atividades-eng-software/pages/atividades-06-a-12.html |
+| **Slides 16:9 (Apresentação 06 a 12)** | Deck interativo de 14 slides com demos ao vivo e trechos em Python | https://daniel-leite-hub.github.io/scrum-atividades-eng-software/pages/slides.html |
 
-> Projeto da disciplina de **Engenharia de Software** que reúne a resolução completa das 12 atividades práticas em trio sobre o framework **Scrum** para o aplicativo de reservas da **Sala 1 da biblioteca**, destacando as **Atividades 06 a 12** como foco da apresentação em sala (acompanhadas de **14 slides interativos em 16:9**).
+> Projeto da disciplina de **Engenharia de Software** que reúne a resolução completa das 12 atividades práticas em trio sobre o framework **Scrum** para o aplicativo de reservas da **Sala 1 da biblioteca**, organizado em **duas entregas independentes** (Parte 1: 01–05 e Parte 2: 06–12 com foco na apresentação em sala).
 
 ---
 
